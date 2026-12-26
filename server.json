@@ -3,7 +3,7 @@
   "name": "io.github.Playpowerpolitics/powerplayers",
   "title": "Power Players",
   "description": "Ratings of US officials and candidates, plus ballots, contact tools and donation prep.",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "websiteUrl": "https://powerplayers.app/connect-ai",
   "repository": {
     "url": "https://github.com/Playpowerpolitics/powerplayers-mcp",
@@ -47,7 +47,7 @@
           "name": "Public civic data",
           "auth": "none",
           "access": "read-only",
-          "tools": 37
+          "tools": 38
         },
         {
           "url": "https://powerplayers.app/api/mcp/account",
@@ -55,7 +55,7 @@
           "auth": "OAuth 2.1 via Clerk (PKCE S256, dynamic client registration); the user signs in with their Power Players account and approves scopes",
           "protectedResourceMetadata": "https://powerplayers.app/.well-known/oauth-protected-resource/api/mcp/account",
           "access": "read and write; every write is previewed and needs the user's confirmation",
-          "tools": 91
+          "tools": 98
         },
         {
           "url": "https://powerplayers.app/api/mcp/office",
@@ -63,7 +63,7 @@
           "auth": "OAuth 2.1 via Clerk, same sign-in; only for officials, campaign managers and staff their office granted access",
           "protectedResourceMetadata": "https://powerplayers.app/.well-known/oauth-protected-resource/api/mcp/office",
           "access": "read and write within the permissions the office granted; writes are previewed and confirmed",
-          "tools": 57
+          "tools": 64
         }
       ],
       "privacyPolicy": "https://powerplayers.app/privacy",
@@ -71,7 +71,7 @@
       "support": "support@powerplayers.app",
       "discovery": "https://powerplayers.app/.well-known/mcp.json",
       "liveCapabilities": {
-        "asOf": "2026-11-21",
+        "asOf": "2026-12-26",
         "note": "Switchable capabilities; get_my_account reports the live state at call time.",
         "capabilities": [
           {
@@ -115,10 +115,19 @@
             "id": "donations",
             "label": "Prepare donations",
             "connector": "account",
-            "state": "off",
+            "state": "on",
             "tools": [
               "prepare_donation",
               "get_my_donation_status"
+            ]
+          },
+          {
+            "id": "donation_completion",
+            "label": "Complete donations for the donor",
+            "connector": "account",
+            "state": "off",
+            "tools": [
+              "complete_donation"
             ]
           },
           {
@@ -178,6 +187,35 @@
             ]
           },
           {
+            "id": "petitions",
+            "label": "Sign petitions",
+            "connector": "account",
+            "state": "on",
+            "tools": [
+              "sign_petition"
+            ]
+          },
+          {
+            "id": "commitments",
+            "label": "Join an I'm in on a local issue",
+            "connector": "account",
+            "state": "off",
+            "tools": [
+              "join_commitment",
+              "leave_commitment"
+            ]
+          },
+          {
+            "id": "referrals",
+            "label": "Invite links and progress",
+            "connector": "account",
+            "state": "on",
+            "tools": [
+              "get_my_referral_link",
+              "get_my_referral_progress"
+            ]
+          },
+          {
             "id": "access_keys",
             "label": "Sign in with a Power Players access key (ppk_)",
             "connector": "account",
@@ -196,7 +234,12 @@
               "list_rating_comments",
               "get_feedback_briefing",
               "list_team",
-              "get_office_appearance"
+              "get_office_appearance",
+              "list_office_messages",
+              "list_volunteers",
+              "list_shifts",
+              "get_records_download",
+              "list_own_race_numbers"
             ]
           },
           {
@@ -214,7 +257,10 @@
               "update_staff_permissions",
               "revoke_staff_access",
               "update_office_profile",
-              "set_office_appearance"
+              "set_office_appearance",
+              "reply_to_office_message",
+              "post_shift",
+              "save_own_race_number"
             ]
           }
         ]
