@@ -3,7 +3,7 @@
   "name": "io.github.Playpowerpolitics/powerplayers",
   "title": "Power Players",
   "description": "Ratings of US officials and candidates, plus ballots, contact tools and donation prep.",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "websiteUrl": "https://powerplayers.app/connect-ai",
   "repository": {
     "url": "https://github.com/Playpowerpolitics/powerplayers-mcp",
@@ -47,7 +47,7 @@
           "name": "Public civic data",
           "auth": "none",
           "access": "read-only",
-          "tools": 38
+          "tools": 39
         },
         {
           "url": "https://powerplayers.app/api/mcp/account",
@@ -55,7 +55,7 @@
           "auth": "OAuth 2.1 via Clerk (PKCE S256, dynamic client registration); the user signs in with their Power Players account and approves scopes",
           "protectedResourceMetadata": "https://powerplayers.app/.well-known/oauth-protected-resource/api/mcp/account",
           "access": "read and write; every write is previewed and needs the user's confirmation",
-          "tools": 98
+          "tools": 101
         },
         {
           "url": "https://powerplayers.app/api/mcp/office",
@@ -63,7 +63,7 @@
           "auth": "OAuth 2.1 via Clerk, same sign-in; only for officials, campaign managers and staff their office granted access",
           "protectedResourceMetadata": "https://powerplayers.app/.well-known/oauth-protected-resource/api/mcp/office",
           "access": "read and write within the permissions the office granted; writes are previewed and confirmed",
-          "tools": 71
+          "tools": 81
         }
       ],
       "privacyPolicy": "https://powerplayers.app/privacy",
@@ -71,7 +71,7 @@
       "support": "support@powerplayers.app",
       "discovery": "https://powerplayers.app/.well-known/mcp.json",
       "liveCapabilities": {
-        "asOf": "2026-12-26",
+        "asOf": "2026-12-31",
         "note": "Switchable capabilities; get_my_account reports the live state at call time.",
         "capabilities": [
           {
@@ -108,7 +108,7 @@
             "id": "donation_completion",
             "label": "Complete donations for the donor",
             "connector": "account",
-            "state": "off"
+            "state": "on"
           },
           {
             "id": "power_purchase",
@@ -150,7 +150,7 @@
             "id": "commitments",
             "label": "Join an I'm in on a local issue",
             "connector": "account",
-            "state": "off"
+            "state": "on"
           },
           {
             "id": "referrals",
