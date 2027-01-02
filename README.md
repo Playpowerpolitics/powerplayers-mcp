@@ -79,7 +79,7 @@ Titles and MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`,
 | `list_rating_comments` | List rating comments | office | Read |
 | `get_feedback_briefing` | Get feedback briefing | office | Read |
 | `reply_to_review` | Reply to a review | office | Write (changes, removes or spends) |
-| `post_update` | Save an office update | office | Write (adds) |
+| `post_update` | Post an office update | office | Write (adds) |
 | `create_town_hall` | Create a town hall | office | Write (adds) |
 | `update_town_hall` | Update a town hall | office | Write (changes, removes or spends) |
 | `answer_ama_question` | Answer an AMA question | office | Write (changes, removes or spends) |
